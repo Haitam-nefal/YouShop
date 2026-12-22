@@ -1,7 +1,5 @@
 <?php
 
-
-
 class Router
 {
 
@@ -29,15 +27,15 @@ class Router
             return $this->renderView("_404");
         }
         if (is_string($callback)) {
-            return $this->renderView($callback);
+            return $this->renderView($callback, $path);
         }
         return call_user_func($callback);
     }
 
-    public function renderView($view)
+    public function renderView($view, $path = "")
     {
         $layoutContent = $this->layoutContent();
-        $viewContent = $this->renderOnlyView($view);
+        $viewContent = $this->renderOnlyView($view, $path);
         return str_replace("{{content}}", $viewContent, $layoutContent);
     }
 
@@ -48,8 +46,13 @@ class Router
         return ob_get_clean();
     }
 
-    public function renderOnlyView($view)
+    public function renderOnlyView($view, $path)
     {
+        if (str_contains($path, "/admin")) {
+            ob_start();
+            require_once dirname(__DIR__) . "/views/admin/$view.php";
+            return ob_get_clean();
+        }
         ob_start();
         require_once dirname(__DIR__) . "/views/$view.php";
         return ob_get_clean();
