@@ -1,15 +1,16 @@
 <?php
 
 require __DIR__ . "/../core/Application.php";
+require __DIR__ . "/../controllers/Controller.php";
 
-$app = new Application();
+$app = new Application(dirname(__DIR__));
 
 $app->router->get("/", "index");
 
 $app->router->get("/products", "products");
 
-$app->router->get("/admin", "index");
-$app->router->get("/admin/categories", "categories");
-$app->router->get("/admin/tags", "tags");
+$app->router->get("/admin", [Controller::class, "index"]);
+$app->router->get("/admin/categories", [Controller::class, "categories"]);
+$app->router->get("/admin/tags", [Controller::class, "tags"]);
 
 $app->run();

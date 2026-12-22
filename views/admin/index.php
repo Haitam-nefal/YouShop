@@ -1,4 +1,4 @@
-<main class="max-h-screen bg-slate-50 p-4 md:p-8 overflow-y-hidden">
+<main class="max-h-screen bg-slate-50 p-4 md:p-8 overflow-y-hidden mx-auto max-w-6xl">
     <div class="mx-auto max-w-6xl">
 
         <header>
@@ -70,7 +70,7 @@
                             <td class="whitespace-nowrap px-6 py-4 text-right">
                                 <button
                                     class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Acheter
+                                    Modifier
                                 </button>
                                 <button
                                     class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
@@ -102,7 +102,7 @@
                             <td class="whitespace-nowrap px-6 py-4 text-right">
                                 <button
                                     class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Acheter
+                                    Modifier
                                 </button>
                                 <button
                                     class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
@@ -134,7 +134,7 @@
                             <td class="whitespace-nowrap px-6 py-4 text-right">
                                 <button
                                     class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Acheter
+                                    Modifier
                                 </button>
                                 <button
                                     class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
@@ -166,7 +166,7 @@
                             <td class="whitespace-nowrap px-6 py-4 text-right">
                                 <button
                                     class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Acheter
+                                    Modifier
                                 </button>
                                 <button
                                     class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
@@ -198,7 +198,7 @@
                             <td class="whitespace-nowrap px-6 py-4 text-right">
                                 <button
                                     class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Acheter
+                                    Modifier
                                 </button>
                                 <button
                                     class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
@@ -230,7 +230,7 @@
                             <td class="whitespace-nowrap px-6 py-4 text-right">
                                 <button
                                     class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Acheter
+                                    Modifier
                                 </button>
                                 <button
                                     class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
@@ -262,7 +262,7 @@
                             <td class="whitespace-nowrap px-6 py-4 text-right">
                                 <button
                                     class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Acheter
+                                    Modifier
                                 </button>
                                 <button
                                     class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
