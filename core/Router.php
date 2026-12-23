@@ -32,10 +32,6 @@ class Router
         if (is_array($callback)) {
             $callback[0] = new $callback[0];
         }
-        // echo "<pre>" ;
-        // var_dump($callback) ;
-        // echo "</pre>" ;
-        // die ;
         return call_user_func($callback);
     }
 
@@ -55,16 +51,6 @@ class Router
 
     public function renderOnlyView($view, $params, $path)
     {
-        // echo "<pre>";
-        // print_r($params);
-        // echo "</pre>";
-        // die;
-
-        $products = $params;
-
-        // echo $name;
-        // die;
-
         if (str_contains($path, "/admin")) {
             ob_start();
             require_once Application::$ROOT_DIR . "/views/admin/$view.php";

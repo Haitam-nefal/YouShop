@@ -48,7 +48,7 @@
 
                     <tbody class="divide-y divide-slate-200">
                         <?php
-                        foreach ($products as $product) {
+                        foreach ($params as $product) {
                             ?>
                             <tr class="transition hover:bg-slate-50">
                                 <td class="whitespace-nowrap px-6 py-4">

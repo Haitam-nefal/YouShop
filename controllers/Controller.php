@@ -2,28 +2,42 @@
 
 
 require __DIR__ . "/../config/db.php";
+require __DIR__ . "/pdoProduitsRepository.php";
+require __DIR__ . "/pdoCategoriesRepository.php";
+require __DIR__ . "/pdoTagsRepository.php";
 
 class Controller
 {
 
+    public $pdoProduits;
+    public $pdoCategories;
+
+    public $pdoTags;
+
+    public function __construct()
+    {
+        $this->pdoProduits = new PdoProduitsRepository(ConnectDb::connectToDataBase());
+        $this->pdoCategories = new PdoCategoriesRepository(ConnectDb::connectToDataBase());
+        $this->pdoTags = new PdoTagsRepository(ConnectDb::connectToDataBase());
+    }
+
     public function index()
     {
-        // echo "<pre>";
-        // print_r(ConnectDb::connectToDataBase()->query("SELECT * FROM produits")->fetchAll());
-        // echo "</pre>";
-        // die;
-        $products = ConnectDb::connectToDataBase()->query("SELECT * FROM produits")->fetchAll();
+        $products = $this->pdoProduits->findAllProduits();
         return Application::$app->router->renderView("admin/index", $products);
     }
 
     public function categories()
     {
-        return Application::$app->router->renderView("admin/categories");
+        $categoris = $this->pdoCategories->findAllCategories();
+        return
+            Application::$app->router->renderView("admin/categories", $categoris);
     }
 
     public function tags()
     {
-        return Application::$app->router->renderView("admin/tags");
+        $tags = $this->pdoTags->findAllTags();
+        return Application::$app->router->renderView("admin/tags", $tags);
     }
 
 }

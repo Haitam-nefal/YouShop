@@ -1,7 +1,6 @@
 <main class="min-h-screen bg-slate-50 p-4 md:p-8 mx-auto max-w-6xl">
     <div class="mx-auto max-w-4xl">
 
-        <!-- Header / Toolbar -->
         <header
             class="mb-6 flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
             <h1 class="text-lg font-semibold text-slate-800">Catégories</h1>
@@ -15,7 +14,6 @@
             </button>
         </header>
 
-        <!-- Responsive Table Container -->
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="overflow-x-auto">
                 <table class="w-full border-collapse text-left text-sm text-slate-600">
@@ -28,62 +26,30 @@
                     </thead>
 
                     <tbody class="divide-y divide-slate-200">
-                        <!-- Row 1 -->
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900">
-                                Informatique
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <div class="inline-flex items-center gap-2">
-                                    <button
-                                        class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95">
-                                        Modifier
-                                    </button>
-                                    <button
-                                        class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-600 ring-1 ring-inset ring-rose-600/20 transition hover:bg-rose-100 active:scale-95">
-                                        Supprimer
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                        <?php
 
-                        <!-- Row 2 -->
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900">
-                                Téléphone
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <div class="inline-flex items-center gap-2">
-                                    <button
-                                        class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95">
-                                        Modifier
-                                    </button>
-                                    <button
-                                        class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-600 ring-1 ring-inset ring-rose-600/20 transition hover:bg-rose-100 active:scale-95">
-                                        Supprimer
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <!-- Row 3 -->
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900">
-                                Gaming
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <div class="inline-flex items-center gap-2">
-                                    <button
-                                        class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95">
-                                        Modifier
-                                    </button>
-                                    <button
-                                        class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-600 ring-1 ring-inset ring-rose-600/20 transition hover:bg-rose-100 active:scale-95">
-                                        Supprimer
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                        foreach ($params as $categorie) {
+                            ?>
+                            <tr class="transition hover:bg-slate-50">
+                                <td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900">
+                                    <?= $categorie['nom'] ?>
+                                </td>
+                                <td class="whitespace-nowrap px-6 py-4 text-right">
+                                    <div class="inline-flex items-center gap-2">
+                                        <button
+                                            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95">
+                                            Modifier
+                                        </button>
+                                        <a href="/admin/categories?id=<?= $categorie['id'] ?>"
+                                            class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-600 ring-1 ring-inset ring-rose-600/20 transition hover:bg-rose-100 active:scale-95">
+                                            Supprimer
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <?php
+                        }
+                        ?>
                     </tbody>
                 </table>
             </div>
