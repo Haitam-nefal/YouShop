@@ -1,11 +1,19 @@
 <?php
 
+
+require __DIR__ . "/../config/db.php";
+
 class Controller
 {
 
     public function index()
     {
-        return Application::$app->router->renderView("admin/index");
+        // echo "<pre>";
+        // print_r(ConnectDb::connectToDataBase()->query("SELECT * FROM produits")->fetchAll());
+        // echo "</pre>";
+        // die;
+        $products = ConnectDb::connectToDataBase()->query("SELECT * FROM produits")->fetchAll();
+        return Application::$app->router->renderView("admin/index", $products);
     }
 
     public function categories()

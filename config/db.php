@@ -1,14 +1,26 @@
 <?php
 
 
-$dsn = "mysql:host=localhost; dbname=youshop";
-$userName = "root";
-$password = "";
 
-try {
-    $pdo = new PDO($dsn, $userName, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    echo $e->getMessage() . "</br>";
-    echo "At Line : " . $e->getLine();
+class ConnectDb
+{
+    private const DSN = "mysql:host=localhost;dbname=youshop";
+    protected const USER_NAME = "root";
+    protected const PASSWORD = "";
+
+
+
+    public static function connectToDataBase()
+    {
+
+        try {
+            $pdo = new PDO(self::DSN, self::USER_NAME, self::PASSWORD);
+            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            return $pdo ;
+        } catch (PDOException $e) {
+            echo "Message : " . $e->getMessage() . "</br>";
+            echo "File : " . $e->getFile() . "</br>";
+        }
+    }
+
 }
