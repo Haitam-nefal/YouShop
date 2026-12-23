@@ -1,4 +1,4 @@
-<main class="max-h-screen bg-slate-50 p-4 md:p-8 overflow-y-hidden mx-auto max-w-6xl">
+<main class=" bg-slate-50 p-4 md:p-8 overflow-y-hidden mx-auto max-w-6xl">
     <div class="mx-auto max-w-6xl">
 
         <header>
@@ -47,230 +47,45 @@
                     </thead>
 
                     <tbody class="divide-y divide-slate-200">
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <div class="flex items-center gap-3">
-                                    <img src="/images/produit01.avif" alt="produit"
-                                        class="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover">
-                                    <span class="font-medium text-slate-900">Lorem, ipsum dolor.</span>
-                                </div>
-                            </td>
-                            <td class="max-w-xs truncate px-6 py-4 text-slate-500">
-                                Lorem ipsum, dolor sit amet consectetur adipisicing.
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                                    10 in stock
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900">
-                                100 DH
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <button
-                                    class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Modifier
-                                </button>
-                                <button
-                                    class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
-                                    Supprimer
-                                </button>
-                            </td>
-                        </tr>
+                        <?php
+                        foreach ($products as $product) {
+                            ?>
+                            <tr class="transition hover:bg-slate-50">
+                                <td class="whitespace-nowrap px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <img src="/images/produit01.avif" alt="produit"
+                                            class="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover">
+                                        <span class="font-medium text-slate-900"><?= $product['nom'] ?></span>
+                                    </div>
+                                </td>
+                                <td class="max-w-xs truncate px-6 py-4 text-slate-500">
+                                    <?= $product['description'] ?>
+                                </td>
+                                <td class="whitespace-nowrap px-6 py-4">
+                                    <span
+                                        class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+                                        <?= $product['quantite'] . " stock" ?>
+                                    </span>
+                                </td>
+                                <td class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900">
+                                    <?= $product['prix'] . "DH" ?>
+                                </td>
+                                <td class="whitespace-nowrap px-6 py-4 text-right">
+                                    <button
+                                        class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
+                                        Modifier
+                                    </button>
+                                    <a href="/admin?id=<?= $product['id'] ?>"
+                                        class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
+                                        Supprimer
+                                    </a>
+                                </td>
+                            </tr>
 
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <div class="flex items-center gap-3">
-                                    <img src="/images/produit01.avif" alt="produit"
-                                        class="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover">
-                                    <span class="font-medium text-slate-900">Lorem, ipsum dolor.</span>
-                                </div>
-                            </td>
-                            <td class="max-w-xs truncate px-6 py-4 text-slate-500">
-                                Lorem ipsum, dolor sit amet consectetur adipisicing.
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                                    10 in stock
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900">
-                                100 DH
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <button
-                                    class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Modifier
-                                </button>
-                                <button
-                                    class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
-                                    Supprimer
-                                </button>
-                            </td>
-                        </tr>
+                            <?php
+                        }
 
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <div class="flex items-center gap-3">
-                                    <img src="/images/produit01.avif" alt="produit"
-                                        class="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover">
-                                    <span class="font-medium text-slate-900">Lorem, ipsum dolor.</span>
-                                </div>
-                            </td>
-                            <td class="max-w-xs truncate px-6 py-4 text-slate-500">
-                                Lorem ipsum, dolor sit amet consectetur adipisicing.
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                                    10 in stock
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900">
-                                100 DH
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <button
-                                    class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Modifier
-                                </button>
-                                <button
-                                    class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
-                                    Supprimer
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <div class="flex items-center gap-3">
-                                    <img src="/images/produit01.avif" alt="produit"
-                                        class="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover">
-                                    <span class="font-medium text-slate-900">Lorem, ipsum dolor.</span>
-                                </div>
-                            </td>
-                            <td class="max-w-xs truncate px-6 py-4 text-slate-500">
-                                Lorem ipsum, dolor sit amet consectetur adipisicing.
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                                    10 in stock
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900">
-                                100 DH
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <button
-                                    class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Modifier
-                                </button>
-                                <button
-                                    class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
-                                    Supprimer
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <div class="flex items-center gap-3">
-                                    <img src="/images/produit01.avif" alt="produit"
-                                        class="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover">
-                                    <span class="font-medium text-slate-900">Lorem, ipsum dolor.</span>
-                                </div>
-                            </td>
-                            <td class="max-w-xs truncate px-6 py-4 text-slate-500">
-                                Lorem ipsum, dolor sit amet consectetur adipisicing.
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                                    10 in stock
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900">
-                                100 DH
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <button
-                                    class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Modifier
-                                </button>
-                                <button
-                                    class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
-                                    Supprimer
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <div class="flex items-center gap-3">
-                                    <img src="/images/produit01.avif" alt="produit"
-                                        class="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover">
-                                    <span class="font-medium text-slate-900">Lorem, ipsum dolor.</span>
-                                </div>
-                            </td>
-                            <td class="max-w-xs truncate px-6 py-4 text-slate-500">
-                                Lorem ipsum, dolor sit amet consectetur adipisicing.
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                                    10 in stock
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900">
-                                100 DH
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <button
-                                    class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Modifier
-                                </button>
-                                <button
-                                    class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
-                                    Supprimer
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <div class="flex items-center gap-3">
-                                    <img src="/images/produit01.avif" alt="produit"
-                                        class="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover">
-                                    <span class="font-medium text-slate-900">Lorem, ipsum dolor.</span>
-                                </div>
-                            </td>
-                            <td class="max-w-xs truncate px-6 py-4 text-slate-500">
-                                Lorem ipsum, dolor sit amet consectetur adipisicing.
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                                    10 in stock
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900">
-                                100 DH
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <button
-                                    class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-                                    Modifier
-                                </button>
-                                <button
-                                    class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
-                                    Supprimer
-                                </button>
-                            </td>
-                        </tr>
-
+                        ?>
                     </tbody>
                 </table>
             </div>

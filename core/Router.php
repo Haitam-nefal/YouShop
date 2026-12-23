@@ -60,12 +60,10 @@ class Router
         // echo "</pre>";
         // die;
 
-        // foreach ($params as $key => $value) {
-        //     $$key = $value;
-        // }
+        $products = $params;
 
         // echo $name;
-        // die ;
+        // die;
 
         if (str_contains($path, "/admin")) {
             ob_start();

@@ -16,7 +16,8 @@ class ConnectDb
         try {
             $pdo = new PDO(self::DSN, self::USER_NAME, self::PASSWORD);
             $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            return $pdo ;
+            $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+            return $pdo;
         } catch (PDOException $e) {
             echo "Message : " . $e->getMessage() . "</br>";
             echo "File : " . $e->getFile() . "</br>";
