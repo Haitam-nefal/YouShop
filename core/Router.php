@@ -27,35 +27,42 @@ class Router
             return $this->renderView("_404");
         }
         if (is_string($callback)) {
-            return $this->renderView($callback, $path);
+            return $this->renderView($callback);
         }
         if (is_array($callback)) {
+            // echo "<pre>" ;
+            // var_dump($callback);
+            // echo "</pre>" ;
             $callback[0] = new $callback[0];
+            // echo "<pre>" ;
+            // var_dump($callback);
+            // echo "</pre>" ;
+            // die;
         }
         return call_user_func($callback);
     }
 
     public function renderView($view, $params = [], $path = "")
     {
-        $layoutContent = $this->layoutContent();
-        $viewContent = $this->renderOnlyView($view, $params, $path);
+        $layoutContent = $this->layoutContent($path);
+        $viewContent = $this->renderOnlyView($view, $params);
         return str_replace("{{content}}", $viewContent, $layoutContent);
     }
 
-    public function layoutContent()
+    public function layoutContent($path)
     {
         ob_start();
-        require_once Application::$ROOT_DIR . "/views/layout/main.php";
+        if ($path === "admin") {
+            require_once Application::$ROOT_DIR . "/views/layout/admin.php";
+        }
+        if ($path !== "admin") {
+            require_once Application::$ROOT_DIR . "/views/layout/main.php";
+        }
         return ob_get_clean();
     }
 
-    public function renderOnlyView($view, $params, $path)
+    public function renderOnlyView($view, $params)
     {
-        if (str_contains($path, "/admin")) {
-            ob_start();
-            require_once Application::$ROOT_DIR . "/views/admin/$view.php";
-            return ob_get_clean();
-        }
         ob_start();
         require_once Application::$ROOT_DIR . "/views/$view.php";
         return ob_get_clean();

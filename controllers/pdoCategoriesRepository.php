@@ -10,4 +10,5 @@ class PdoCategoriesRepository
     {
         return $this->pdo->query("SELECT * FROM categories")->fetchAll();
     }
+    
 }

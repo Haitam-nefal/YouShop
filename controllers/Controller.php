@@ -24,20 +24,20 @@ class Controller
     public function index()
     {
         $products = $this->pdoProduits->findAllProduits();
-        return Application::$app->router->renderView("admin/index", $products);
+        return Application::$app->router->renderView("admin/index", $products, "admin");
     }
 
     public function categories()
     {
         $categoris = $this->pdoCategories->findAllCategories();
         return
-            Application::$app->router->renderView("admin/categories", $categoris);
+            Application::$app->router->renderView("admin/categories", $categoris, "admin");
     }
 
     public function tags()
     {
         $tags = $this->pdoTags->findAllTags();
-        return Application::$app->router->renderView("admin/tags", $tags);
+        return Application::$app->router->renderView("admin/tags", $tags, "admin");
     }
 
 }

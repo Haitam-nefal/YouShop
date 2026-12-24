@@ -44,7 +44,7 @@
                                             class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95">
                                             Modifier
                                         </button>
-                                        <a href="/admin/tags?<?= $tag['id'] ?>"
+                                        <a href="/admin/tags?id=<?= $tag['id'] ?>"
                                             class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-600 ring-1 ring-inset ring-rose-600/20 transition hover:bg-rose-100 active:scale-95">
                                             Supprimer
                                         </a>

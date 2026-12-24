@@ -53,7 +53,7 @@
                             <tr class="transition hover:bg-slate-50">
                                 <td class="whitespace-nowrap px-6 py-4">
                                     <div class="flex items-center gap-3">
-                                        <img src="/images/produit01.avif" alt="produit"
+                                        <img src="/images/produit01.avif" alt="<?= $product['nom'] ?>"
                                             class="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover">
                                         <span class="font-medium text-slate-900"><?= $product['nom'] ?></span>
                                     </div>
@@ -75,7 +75,7 @@
                                         class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
                                         Modifier
                                     </button>
-                                    <a href="/admin?id=<?= $product['id'] ?>"
+                                    <a href="/admin?id=<?= $product['id'] ?>" name="btn-supprimer"
                                         class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
                                         Supprimer
                                     </a>

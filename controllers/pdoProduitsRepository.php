@@ -10,4 +10,9 @@ class PdoProduitsRepository
     {
         return $this->pdo->query("SELECT * FROM produits")->fetchAll();
     }
+
+    public function deleteProduit(){
+        
+    }
+
 }
