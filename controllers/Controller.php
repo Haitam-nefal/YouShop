@@ -27,6 +27,12 @@ class Controller
         return Application::$app->router->renderView("admin/index", $products, "admin");
     }
 
+    public function deleteProduit()
+    {
+        $idProduit = (int) $_POST['id-produit'];
+        $result = $this->pdoProduits->deleteProduit($idProduit);
+    }
+
     public function categories()
     {
         $categoris = $this->pdoCategories->findAllCategories();

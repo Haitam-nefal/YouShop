@@ -70,15 +70,18 @@
                                 <td class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900">
                                     <?= $product['prix'] . "DH" ?>
                                 </td>
-                                <td class="whitespace-nowrap px-6 py-4 text-right">
+                                <td class="whitespace-nowrap px-6 py-4 text-right grid grid-cols-2">
                                     <button
                                         class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
                                         Modifier
                                     </button>
-                                    <a href="/admin?id=<?= $product['id'] ?>" name="btn-supprimer"
-                                        class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
-                                        Supprimer
-                                    </a>
+                                    <form action="/admin/delete/produit" method="POST">
+                                        <input type="text" value="<?= $product['id'] ?>" name="id-produit" class="hidden">
+                                        <button name="btn-supprimer"
+                                            class="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-red-700 active:scale-95">
+                                            Supprimer
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
 

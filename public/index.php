@@ -12,5 +12,7 @@ $app->router->get("/products", "products");
 $app->router->get("/admin", [Controller::class, "index"]);
 $app->router->get("/admin/categories", [Controller::class, "categories"]);
 $app->router->get("/admin/tags", [Controller::class, "tags"]);
+$app->router->post("/admin/delete/produit", [Controller::class, "deleteProduit"]);
 
 $app->run();
+

@@ -17,6 +17,11 @@ class Router
         $this->routes['get'][$path] = $callback;
     }
 
+    public function post($path, $callback)
+    {
+        $this->routes['post'][$path] = $callback;
+    }
+
     public function resolve()
     {
         $path = $this->request->getPath();
@@ -30,14 +35,7 @@ class Router
             return $this->renderView($callback);
         }
         if (is_array($callback)) {
-            // echo "<pre>" ;
-            // var_dump($callback);
-            // echo "</pre>" ;
             $callback[0] = new $callback[0];
-            // echo "<pre>" ;
-            // var_dump($callback);
-            // echo "</pre>" ;
-            // die;
         }
         return call_user_func($callback);
     }
